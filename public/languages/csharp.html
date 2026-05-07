@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C# | Tech Knowledge Coach</title>
+    <script>
+      (() => {
+        const key = 'tech-knowledge-coach:view-mode';
+        const validModes = new Set(['system', 'light', 'dark', 'high-contrast']);
+        let mode = 'system';
+
+        try {
+          const storedMode = window.localStorage.getItem(key);
+          if (validModes.has(storedMode)) {
+            mode = storedMode;
+          }
+        } catch {
+          // Ignore storage issues during initial paint.
+        }
+
+        const resolvedTheme =
+          mode === 'high-contrast'
+            ? 'high-contrast'
+            : mode === 'system'
+              ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light')
+              : mode;
+
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.dataset.theme = resolvedTheme;
+        document.documentElement.style.colorScheme =
+          resolvedTheme === 'dark' || resolvedTheme === 'high-contrast' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/theme-preferences.js"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="/vendor/monaco-editor/vs/loader.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel" src="/ui.js"></script>
+    <script type="text/babel" src="/languages/csharp.js"></script>
+  </body>
+</html>

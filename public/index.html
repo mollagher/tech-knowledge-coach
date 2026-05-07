@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Knowledge Coach</title>
+    <script>
+      (() => {
+        const key = 'tech-knowledge-coach:view-mode';
+        const validModes = new Set(['system', 'light', 'dark', 'high-contrast']);
+        let mode = 'system';
+
+        try {
+          const storedMode = window.localStorage.getItem(key);
+          if (validModes.has(storedMode)) {
+            mode = storedMode;
+          }
+        } catch {
+          // Ignore storage issues during initial paint.
+        }
+
+        const resolvedTheme =
+          mode === 'high-contrast'
+            ? 'high-contrast'
+            : mode === 'system'
+              ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light')
+              : mode;
+
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.dataset.theme = resolvedTheme;
+        document.documentElement.style.colorScheme =
+          resolvedTheme === 'dark' || resolvedTheme === 'high-contrast' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/theme-preferences.js"></script>
+  </head>
+  <body class="overview-body">
+    <main class="overview-page">
+      <section class="overview-hero">
+        <span class="eyebrow">Tech interview prep, deliberate practice, and quick lessons</span>
+        <h1>Tech Knowledge Coach helps you study concepts instead of memorising definitions.</h1>
+        <p>
+          Pick the mode that matches your energy: challenge yourself with guided flashcards,
+          or jump straight into guided explanations for any topic you want to learn.
+        </p>
+        <div class="overview-actions">
+          <a href="/flashcards.html" class="overview-button primary">Open Flashcards</a>
+          <a href="/teach.html" class="overview-button secondary">Open Teach Me</a>
+          <a href="/languages/index.html" class="overview-button secondary">Open Languages</a>
+          <a href="/confidence.html" class="overview-button secondary">Open Off Screen</a>
+        </div>
+      </section>
+
+      <section class="overview-grid" aria-label="What the app offers">
+        <article class="overview-card">
+          <span class="overview-icon">01</span>
+          <h2>Flashcards mode</h2>
+          <p>
+            Answer open-ended prompts, get qualitative feedback, and build confidence across study
+            sets like languages, frameworks, architecture, and tooling.
+          </p>
+          <a href="/flashcards.html" class="overview-link">Go to flashcards</a>
+        </article>
+
+        <article class="overview-card">
+          <span class="overview-icon">02</span>
+          <h2>Teach Me mode</h2>
+          <p>
+            Choose a topic and get a quick lesson, a simpler technical explanation, and an everyday
+            metaphor when you want clarity fast.
+          </p>
+          <a href="/teach.html" class="overview-link">Go to Teach Me</a>
+        </article>
+
+        <article class="overview-card">
+          <span class="overview-icon">03</span>
+          <h2>Languages mode</h2>
+          <p>
+            Pick a language page, jump to the standard docs, and try a tiny syntax exercise like
+            JavaScript Hello World, arithmetic practice, and looping.
+          </p>
+          <a href="/languages/index.html" class="overview-link">Go to Languages</a>
+        </article>
+
+        <article class="overview-card">
+          <span class="overview-icon">04</span>
+          <h2>Off Screen</h2>
+          <p>
+            Explore self-belief prompts, starting-out reminders, books worth keeping close, and
+            community support that helps beyond the laptop.
+          </p>
+          <a href="/confidence.html" class="overview-link">Go to Off Screen</a>
+        </article>
+
+        <article class="overview-card">
+          <span class="overview-icon">05</span>
+          <h2>Study your way</h2>
+          <p>
+            Switch between structured study sets, revisit tricky topics, or add your own custom terms
+            and keep learning in the same place.
+          </p>
+          <a href="/teach.html" class="overview-link">Add your own topics</a>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

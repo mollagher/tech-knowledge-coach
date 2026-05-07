@@ -1,0 +1,10 @@
+node_modules
+.git
+.env
+.DS_Store
+.tmp
+test-results
+playwright-report
+tests
+data
+app.db

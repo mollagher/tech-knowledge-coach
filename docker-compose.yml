@@ -1,0 +1,18 @@
+services:
+  tech-knowledge-coach:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      PORT: "8788"
+      HOST: 0.0.0.0
+      TECH_KNOWLEDGE_COACH_DB_PATH: /app/data/app.db
+    ports:
+      - "8788:8788"
+    volumes:
+      - tech-knowledge-coach-data:/app/data
+
+volumes:
+  tech-knowledge-coach-data:

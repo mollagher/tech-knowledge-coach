@@ -1,0 +1,29 @@
+{
+  "name": "tech-knowledge-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local AI-assisted technical flashcard trainer",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "start:test": "node src/server.js",
+    "test": "npm run test:unit && npm run test:integration && npm run test:smoke && npm run test:e2e",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:smoke": "npm run test:smoke:server && npm run test:smoke:browser",
+    "test:smoke:server": "vitest run tests/smoke/http-smoke.test.js",
+    "test:smoke:browser": "playwright test tests/e2e/smoke.spec.js",
+    "test:e2e": "playwright test tests/e2e/app.spec.js"
+  },
+  "engines": {
+    "node": ">=23"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.0",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.55.1"
+  }
+}
